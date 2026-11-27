@@ -14,7 +14,7 @@
 		3EAE471B309340120088E7C3 /* Exceptions for "LiftDays" folder in "LiftDays" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				App/Info.plist,
 			);
 			target = 3EAE4704309340110088E7C3 /* LiftDays */;
 		};
@@ -133,12 +133,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = LiftDays/LiftDays.entitlements;
+				CODE_SIGN_ENTITLEMENTS = LiftDays/App/LiftDays.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = U8897JA78Z;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = LiftDays/Info.plist;
+				INFOPLIST_FILE = LiftDays/App/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -166,12 +166,12 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_ENTITLEMENTS = LiftDays/LiftDays.entitlements;
+				CODE_SIGN_ENTITLEMENTS = LiftDays/App/LiftDays.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = U8897JA78Z;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = LiftDays/Info.plist;
+				INFOPLIST_FILE = LiftDays/App/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
