@@ -19,6 +19,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // This delegate does not imply the connecting scene or session are new (see `application:configurationForConnectingSceneSession` instead).
         guard scene is UIWindowScene else { return }
         window?.tintColor = AppTheme.accent
+        // One theme for both system appearances (Midnight Neon is a dark design).
+        window?.overrideUserInterfaceStyle = .dark
         UNUserNotificationCenter.current().delegate = ReminderScheduler.shared
     }
 

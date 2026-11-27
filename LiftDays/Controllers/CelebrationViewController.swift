@@ -66,8 +66,7 @@ final class CelebrationViewController: UIViewController {
     // MARK: Card
 
     private func buildCard() {
-        card.backgroundColor = AppTheme.surface
-        card.layer.cornerRadius = 28
+        AppTheme.styleCard(card, cornerRadius: 28)
         card.layer.cornerCurve = .continuous
         card.layer.shadowColor = UIColor.black.cgColor
         card.layer.shadowOpacity = 0.25

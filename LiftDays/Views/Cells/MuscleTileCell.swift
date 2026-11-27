@@ -14,8 +14,7 @@ final class MuscleTileCell: UICollectionViewCell {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        contentView.backgroundColor = AppTheme.surface
-        contentView.layer.cornerRadius = 14; contentView.layer.cornerCurve = .continuous
+        AppTheme.styleCard(contentView, cornerRadius: 14)
         icon.contentMode = .scaleAspectFit
         icon.preferredSymbolConfiguration = .init(pointSize: 22, weight: .semibold)
         nameLabel.font = .preferredFont(forTextStyle: .subheadline).bold

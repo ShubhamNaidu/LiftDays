@@ -35,10 +35,13 @@ final class SplashBackgroundView: UIView {
     private func applyColors() {
         let traits = traitCollection
         gradient.colors = [AppTheme.splashTop, AppTheme.splashBottom].map { $0.resolvedColor(with: traits).cgColor }
-        let glow = AppTheme.splashGlow.resolvedColor(with: traits)
-        let glowColors = [glow.cgColor, glow.withAlphaComponent(0).cgColor]
-        topGlow.colors = glowColors
-        bottomGlow.colors = glowColors
+        // Lime glow top-right, cyan glow bottom-left.
+        func radial(_ color: UIColor) -> [CGColor] {
+            let resolved = color.resolvedColor(with: traits)
+            return [resolved.cgColor, resolved.withAlphaComponent(0).cgColor]
+        }
+        topGlow.colors = radial(AppTheme.splashGlow)
+        bottomGlow.colors = radial(AppTheme.splashGlowSecondary)
         texture.strokeColor = AppTheme.splashTexture.resolvedColor(with: traits).cgColor
     }
 

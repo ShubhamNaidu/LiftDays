@@ -229,8 +229,7 @@ final class ProfileSetupViewController: UIViewController, UITextFieldDelegate {
 
     private func card(_ content: UIView) -> UIView {
         let card = UIView()
-        card.backgroundColor = AppTheme.surface
-        card.layer.cornerRadius = 12
+        AppTheme.styleCard(card, cornerRadius: 12)
         card.layer.cornerCurve = .continuous
         card.addSubview(content)
         content.translatesAutoresizingMaskIntoConstraints = false

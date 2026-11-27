@@ -69,7 +69,7 @@ final class WorkoutDayViewController: UIViewController, UITableViewDataSource, U
     }
 
     private func buildTable() {
-        tableView.backgroundColor = .clear
+        tableView.backgroundColor = .clear; tableView.separatorColor = AppTheme.divider
         tableView.dataSource = self; tableView.delegate = self
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
         tableView.register(ExerciseCell.self, forCellReuseIdentifier: "exercise")
@@ -368,7 +368,7 @@ final class WorkoutDayViewController: UIViewController, UITableViewDataSource, U
         case .bodyWeight:
             let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
             var config = UIListContentConfiguration.valueCell()
-            config.image = UIImage(systemName: "scalemass.fill"); config.imageProperties.tintColor = AppTheme.accent
+            config.image = UIImage(systemName: "scalemass.fill"); config.imageProperties.tintColor = AppTheme.accentSecondary
             config.text = "Body weight"; config.textProperties.color = AppTheme.primaryText
             config.secondaryText = weightEntryForDay.map { profile.unitSystem.formatWeight(kg: $0.weightKg) } ?? "Log"
             config.secondaryTextProperties.color = weightEntryForDay == nil ? AppTheme.accent : AppTheme.secondaryText

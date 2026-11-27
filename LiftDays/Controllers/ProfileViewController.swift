@@ -45,7 +45,7 @@ final class ProfileViewController: UIViewController, UITableViewDataSource, UITa
         super.viewDidLoad()
         view.backgroundColor = AppTheme.background
         navigationItem.largeTitleDisplayMode = .always
-        tableView.backgroundColor = .clear
+        tableView.backgroundColor = .clear; tableView.separatorColor = AppTheme.divider
         tableView.dataSource = self
         tableView.delegate = self
         // Separate reuse IDs: rows with embedded views must never be reused for plain rows.
@@ -244,7 +244,7 @@ final class ProfileViewController: UIViewController, UITableViewDataSource, UITa
                                 target: profile.targetWeight.map(units.displayWeight(fromKg:)),
                                 unit: units.weightUnit,
                                 accent: Color(uiColor: AppTheme.accent),
-                                targetColor: Color(uiColor: .systemOrange),
+                                targetColor: Color(uiColor: AppTheme.accentSecondary),
                                 secondaryText: Color(uiColor: AppTheme.secondaryText))
             }
             .margins(.all, 14)
@@ -254,7 +254,7 @@ final class ProfileViewController: UIViewController, UITableViewDataSource, UITa
     }
 
     private func statsView() -> UIView {
-        func stat(_ title: String, _ value: String, color: UIColor = AppTheme.primaryText) -> UIView {
+        func stat(_ title: String, _ value: String, color: UIColor = AppTheme.accentSecondary) -> UIView {
             let valueLabel = UILabel(); valueLabel.text = value
             valueLabel.font = .preferredFont(forTextStyle: .headline); valueLabel.textColor = color
             valueLabel.adjustsFontSizeToFitWidth = true; valueLabel.minimumScaleFactor = 0.7; valueLabel.textAlignment = .center
@@ -271,7 +271,7 @@ final class ProfileViewController: UIViewController, UITableViewDataSource, UITa
         if let target = profile.targetWeight, let latest {
             let remaining = latest.weightKg - target
             if abs(remaining) < 0.25 { toTarget = "Reached 🎉"; targetColor = AppTheme.accent }
-            else { toTarget = units.formatWeight(kg: abs(remaining)) + (remaining > 0 ? " ↓" : " ↑"); targetColor = AppTheme.primaryText }
+            else { toTarget = units.formatWeight(kg: abs(remaining)) + (remaining > 0 ? " ↓" : " ↑"); targetColor = AppTheme.accentSecondary }
         }
         let row = UIStackView(arrangedSubviews: [stat("Current", current), stat("Change", change), stat("To target", toTarget, color: targetColor)])
         row.distribution = .fillEqually

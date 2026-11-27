@@ -31,9 +31,7 @@ final class BMICardView: UIView {
 
     override init(frame: CGRect) {
         super.init(frame: frame)
-        backgroundColor = AppTheme.surface
-        layer.cornerRadius = 18
-        layer.cornerCurve = .continuous
+        AppTheme.styleCard(self, cornerRadius: 18)
 
         titleLabel.text = "BMI"
         titleLabel.font = .preferredFont(forTextStyle: .subheadline).bold

@@ -8,24 +8,38 @@
 import UIKit
 
 enum AppTheme {
-    static let background = UIColor.dynamic(light: 0xF2F2F6, dark: 0x111111)
-    static let surface = UIColor.dynamic(light: 0xFFFFFF, dark: 0x1C1C1E)
-    static let surfaceSecondary = UIColor.dynamic(light: 0xE6E6EB, dark: 0x2C2C2E)
-    /// Tint for icons, links and accent text. Darker olive in light mode for contrast.
-    static let accent = UIColor.dynamic(light: 0x5A7800, dark: 0xC7F000)
-    /// Fill for primary buttons (always paired with `onAccent` text).
-    static let accentFill = UIColor.dynamic(light: 0xC2EB00, dark: 0xC7F000)
-    static let onAccent = UIColor(hex: 0x111111)
-    static let primaryText = UIColor.dynamic(light: 0x111111, dark: 0xFFFFFF)
-    static let secondaryText = UIColor.dynamic(light: 0x6B6B70, dark: 0xA1A1A1)
-    static let divider = UIColor.dynamic(light: 0xD8D8DD, dark: 0x303033)
+    // "Midnight Neon": one look in both Light and Dark mode. The window is forced to
+    // `.dark` (SceneDelegate) so system UI — alerts, keyboards, pickers — matches.
+    static let background = UIColor(hex: 0x0B1020)        // deep navy
+    static let surface = UIColor(hex: 0x161E36)           // cards / cells — clearly lifted
+    static let surfaceSecondary = UIColor(hex: 0x212B4A)  // raised / disabled
+    static let border = UIColor(hex: 0x2A3760)            // 1 pt outline on custom cards
+    static let divider = UIColor(hex: 0x2A3760)
+    /// Primary accent: icons, links, primary buttons.
+    static let accent = UIColor(hex: 0xC7F000)            // neon lime
+    static let accentFill = accent
+    /// Secondary accent for supporting info (chart target, stats).
+    static let accentSecondary = UIColor(hex: 0x3DE0FF)   // electric cyan
+    static let onAccent = UIColor(hex: 0x0B1020)
+    static let primaryText = UIColor(hex: 0xEEF2FF)
+    static let secondaryText = UIColor(hex: 0x8E9AC0)
 
     // Splash
-    static let splashTop = UIColor.dynamic(light: 0xF7F8F2, dark: 0x0B0B0B)
-    static let splashBottom = UIColor.dynamic(light: 0xE9F2CC, dark: 0x161A0F)
-    static let splashGlow = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0xC7F000, alpha: 0.16) : UIColor(hex: 0x7FA000, alpha: 0.12) }
-    static let splashTexture = UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 1, alpha: 0.035) : UIColor(white: 0, alpha: 0.04) }
-    static let splashCard = UIColor { $0.userInterfaceStyle == .dark ? UIColor(hex: 0x1C1C1E, alpha: 0.6) : UIColor(white: 1, alpha: 0.6) }
+    static let splashTop = UIColor(hex: 0x0B1020)
+    static let splashBottom = UIColor(hex: 0x121B38)
+    static let splashGlow = UIColor(hex: 0xC7F000, alpha: 0.16)
+    static let splashGlowSecondary = UIColor(hex: 0x3DE0FF, alpha: 0.10)
+    static let splashTexture = UIColor(white: 1, alpha: 0.035)
+    static let splashCard = UIColor(hex: 0x161E36, alpha: 0.7)
+
+    /// Rounded card look shared by custom views.
+    static func styleCard(_ view: UIView, cornerRadius: CGFloat = 16) {
+        view.backgroundColor = surface
+        view.layer.cornerRadius = cornerRadius
+        view.layer.cornerCurve = .continuous
+        view.layer.borderWidth = 1
+        view.layer.borderColor = border.cgColor
+    }
 
     static func primaryButtonConfiguration(title: String) -> UIButton.Configuration {
         var config = UIButton.Configuration.filled()

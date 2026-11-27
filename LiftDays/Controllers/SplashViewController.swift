@@ -134,9 +134,8 @@ final class SplashViewController: UIViewController {
         let stack = UIStackView(arrangedSubviews: [heading, body])
         stack.axis = .vertical; stack.alignment = .center; stack.spacing = 8
         let card = UIView()
+        AppTheme.styleCard(card, cornerRadius: 18)
         card.backgroundColor = AppTheme.splashCard
-        card.layer.cornerRadius = 18
-        card.layer.cornerCurve = .continuous
         card.addSubview(stack)
         stack.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([

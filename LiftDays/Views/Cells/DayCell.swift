@@ -38,6 +38,7 @@ final class DayCell: UICollectionViewCell {
 
     func configureEmpty() {
         contentView.backgroundColor = .clear; dayLabel.text = nil; isAccessibilityElement = false
+        contentView.layer.borderWidth = 0
     }
 
     func configure(date: Date, muscles: [Muscle], isFuture: Bool) {
@@ -59,8 +60,9 @@ final class DayCell: UICollectionViewCell {
     }
 
     private func updateBorder() {
-        contentView.layer.borderWidth = isToday ? 1.5 : 0
-        contentView.layer.borderColor = AppTheme.accent.resolvedColor(with: traitCollection).cgColor
+        // Every day gets a subtle outline; today is highlighted in lime.
+        contentView.layer.borderWidth = isToday ? 1.5 : 1
+        contentView.layer.borderColor = (isToday ? AppTheme.accent : AppTheme.border).cgColor
     }
 
     private func makeTag(text: String, color: UIColor) -> UILabel {

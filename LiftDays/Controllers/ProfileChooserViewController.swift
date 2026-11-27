@@ -39,7 +39,7 @@ final class ProfileChooserViewController: UIViewController, UITableViewDataSourc
         stack.axis = .vertical; stack.alignment = .center; stack.spacing = 6; stack.setCustomSpacing(14, after: mark)
 
         tableView.dataSource = self; tableView.delegate = self
-        tableView.backgroundColor = .clear
+        tableView.backgroundColor = .clear; tableView.separatorColor = AppTheme.divider
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "profile")
 
         let create = UIButton(configuration: AppTheme.primaryButtonConfiguration(title: "Create profile"))

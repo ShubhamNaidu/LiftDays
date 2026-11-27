@@ -68,7 +68,7 @@ final class ExercisePickerViewController: UIViewController, UITableViewDataSourc
         navigationItem.searchController = search
         navigationItem.hidesSearchBarWhenScrolling = false
 
-        tableView.backgroundColor = .clear
+        tableView.backgroundColor = .clear; tableView.separatorColor = AppTheme.divider
         tableView.dataSource = self; tableView.delegate = self
         tableView.keyboardDismissMode = .onDrag
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
