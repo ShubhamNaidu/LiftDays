@@ -17,6 +17,9 @@ final class CelebrationViewController: UIViewController {
     private let dimming = UIView()
     private let card = UIView()
     private let valueLabel = UILabel()
+    /// Multi-line labels; their wrap width is set from the real card width in `viewDidLayoutSubviews`.
+    private var wrappingLabels: [UILabel] = []
+    private weak var scrollView: UIScrollView?
     private var countLink: CADisplayLink?
     private var countStart: CFTimeInterval = 0
     private let countDuration: CFTimeInterval = 1.0
@@ -61,6 +64,8 @@ final class CelebrationViewController: UIViewController {
             burstConfetti()
         }
         UIAccessibility.post(notification: .screenChanged, argument: card)
+        // Hint that there's more below when the card had to scroll (very large text sizes).
+        scrollView?.flashScrollIndicators()
     }
 
     // MARK: Card
@@ -96,6 +101,9 @@ final class CelebrationViewController: UIViewController {
 
         let message = label(celebration.message, font: .preferredFont(forTextStyle: .title3).bold, color: AppTheme.primaryText)
         let detail = label(celebration.detail ?? "", font: .preferredFont(forTextStyle: .subheadline), color: AppTheme.secondaryText)
+        wrappingLabels = [headline, message, detail]
+        // Text must never be squeezed vertically; if the card hits the screen limit, it scrolls instead.
+        (wrappingLabels + [valueLabel, unit]).forEach { $0.setContentCompressionResistancePriority(.required, for: .vertical) }
         detail.isHidden = celebration.detail == nil
 
         let button = UIButton(configuration: AppTheme.primaryButtonConfiguration(title: celebration.buttonTitle))
@@ -105,29 +113,83 @@ final class CelebrationViewController: UIViewController {
         stack.axis = .vertical; stack.alignment = .center; stack.spacing = 8
         stack.setCustomSpacing(14, after: badge)
         stack.setCustomSpacing(20, after: detail)
-        card.addSubview(stack)
-        view.addSubview(card)
-        [card, stack].forEach { $0.translatesAutoresizingMaskIntoConstraints = false }
 
-        let square = card.heightAnchor.constraint(equalTo: card.widthAnchor)
-        square.priority = .defaultHigh // grows taller for large Dynamic Type instead of clipping
+        // Content scrolls inside the card if it's ever taller than the screen (very large text sizes).
+        let scrollView = UIScrollView()
+        scrollView.showsVerticalScrollIndicator = true
+        self.scrollView = scrollView
+        scrollView.alwaysBounceVertical = false
+        scrollView.layer.cornerRadius = 28
+        scrollView.layer.cornerCurve = .continuous
+        scrollView.addSubview(stack)
+        card.addSubview(scrollView)
+        view.addSubview(card)
+        [card, scrollView, stack].forEach { $0.translatesAutoresizingMaskIntoConstraints = false }
+
+        let content = scrollView.contentLayoutGuide, frame = scrollView.frameLayoutGuide
+        let safe = view.safeAreaLayoutGuide
+
+        // Width: 330 pt when there's room, never closer than 32 pt to the screen edges.
         let preferredWidth = card.widthAnchor.constraint(equalToConstant: 330)
         preferredWidth.priority = .defaultHigh
+        // Height: fit the content (but at least square), capped by the screen; beyond that, scroll.
+        // Tied to the scroll content (not the stack) so when the screen cap wins, the text keeps its
+        // full height and scrolls instead of being squeezed.
+        let fitContent = card.heightAnchor.constraint(greaterThanOrEqualTo: content.heightAnchor)
+        fitContent.priority = .init(999)
+        let atLeastSquare = card.heightAnchor.constraint(greaterThanOrEqualTo: card.widthAnchor)
+        atLeastSquare.priority = .defaultHigh
+        let hug = card.heightAnchor.constraint(equalToConstant: 0)
+        hug.priority = .init(200)
+        let contentHug = content.heightAnchor.constraint(equalToConstant: 0)
+        contentHug.priority = .init(200)
+
         NSLayoutConstraint.activate([
             badge.widthAnchor.constraint(equalToConstant: 64), badge.heightAnchor.constraint(equalToConstant: 64),
             icon.centerXAnchor.constraint(equalTo: badge.centerXAnchor), icon.centerYAnchor.constraint(equalTo: badge.centerYAnchor),
-            card.centerXAnchor.constraint(equalTo: view.centerXAnchor), card.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+
+            card.centerXAnchor.constraint(equalTo: view.centerXAnchor), card.centerYAnchor.constraint(equalTo: safe.centerYAnchor),
             card.leadingAnchor.constraint(greaterThanOrEqualTo: view.leadingAnchor, constant: 32),
-            preferredWidth, square,
-            card.heightAnchor.constraint(greaterThanOrEqualTo: stack.heightAnchor, constant: 48),
-            stack.centerYAnchor.constraint(equalTo: card.centerYAnchor),
-            stack.leadingAnchor.constraint(equalTo: card.leadingAnchor, constant: 24), stack.trailingAnchor.constraint(equalTo: card.trailingAnchor, constant: -24),
+            card.topAnchor.constraint(greaterThanOrEqualTo: safe.topAnchor, constant: 20),
+            card.bottomAnchor.constraint(lessThanOrEqualTo: safe.bottomAnchor, constant: -20),
+            preferredWidth, fitContent, atLeastSquare, hug,
+
+            scrollView.topAnchor.constraint(equalTo: card.topAnchor), scrollView.bottomAnchor.constraint(equalTo: card.bottomAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: card.leadingAnchor), scrollView.trailingAnchor.constraint(equalTo: card.trailingAnchor),
+
+            // Stack spans the card width (minus padding) and is centred vertically when there's spare room.
+            stack.leadingAnchor.constraint(equalTo: frame.leadingAnchor, constant: 24),
+            stack.trailingAnchor.constraint(equalTo: frame.trailingAnchor, constant: -24),
+            stack.centerYAnchor.constraint(equalTo: content.centerYAnchor),
+            stack.topAnchor.constraint(greaterThanOrEqualTo: content.topAnchor, constant: 24),
+            content.heightAnchor.constraint(greaterThanOrEqualTo: frame.heightAnchor),
+            content.heightAnchor.constraint(greaterThanOrEqualTo: stack.heightAnchor, constant: 48),
+            content.widthAnchor.constraint(equalTo: frame.widthAnchor),
+            contentHug,
+
+            // Multi-line text must know the card width, otherwise it stays on one line and gets cut off.
+            headline.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            message.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            detail.widthAnchor.constraint(equalTo: stack.widthAnchor),
+            valueRow.widthAnchor.constraint(lessThanOrEqualTo: stack.widthAnchor),
             button.widthAnchor.constraint(equalTo: stack.widthAnchor), button.heightAnchor.constraint(equalToConstant: 50)
         ])
 
         card.accessibilityElements = [headline, valueRow, message, detail, button]
         valueRow.isAccessibilityElement = true
         valueRow.accessibilityLabel = celebration.value.map { "\($0) \(celebration.unit ?? "")" }
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        // A multi-line label sizes itself for its wrap width; give it the real one so nothing truncates.
+        guard let width = wrappingLabels.first?.superview?.bounds.width, width > 0 else { return }
+        var changed = false
+        for label in wrappingLabels where label.preferredMaxLayoutWidth != width {
+            label.preferredMaxLayoutWidth = width
+            changed = true
+        }
+        if changed { view.setNeedsLayout(); view.layoutIfNeeded() }
     }
 
     private func label(_ text: String, font: UIFont, color: UIColor) -> UILabel {

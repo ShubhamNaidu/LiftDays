@@ -100,6 +100,8 @@ Add `SetLog(reps, weightKg, order)` entity under `ExerciseEntry` and `var setLog
 
 - **Session 11 (2026-11-27):** Midnight Neon theme (one look in Light + Dark), card borders, muscle-coloured header bars on the day page, cyan secondary accent, single-value AccentColor/SplashBackground assets. Verified with paired light/dark screenshots (identical).
 
+- **Session 12 (2026-11-27):** Fixed the Finish Workout / celebration card cropping (seen on iPhone 15 Plus with a long summary). Causes: centre-aligned stack left multi-line labels without a width (they stayed one line and truncated), and the forced-square card could beat the text height. Now: labels pinned to the card width + `preferredMaxLayoutWidth` set in `viewDidLayoutSubviews`; card height fits content (min square), capped to the safe area, content in a `UIScrollView`; text labels have `.required` vertical compression resistance so they scroll instead of squeezing. Verified on an iPhone 15 Plus simulator at Large, AX-Medium and AX-XXXL text sizes. Tip: test layouts with `xcrun simctl ui <udid> content_size accessibility-extra-extra-extra-large`.
+
 ## Splash screen (implemented)
 | File | Role |
 |---|---|
