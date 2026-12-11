@@ -131,3 +131,7 @@ final class DumbbellLoaderView: UIView {
         }, completion: { _ in completion() })
     }
 }
+
+#Preview(){
+DumbbellLoaderView()
+}

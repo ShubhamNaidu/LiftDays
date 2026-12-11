@@ -171,3 +171,7 @@ final class SplashViewController: UIViewController {
         loader.finish { [weak self] in self?.onFinish() }
     }
 }
+
+#Preview("Splash – Thought of the Day") {
+    SplashViewController(prepare: {}, onFinish: {})
+}

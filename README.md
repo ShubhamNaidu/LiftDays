@@ -35,7 +35,7 @@
 
 ## What is LiftDays?
 
-LiftDays is a workout log that's quick enough to use every day.
+LiftDays is a workout log that's quick enough to use every day, even the busy ones.
 
 Open it and you see your month. Every day you trained is tagged with the muscles you worked, so you can tell at a glance what you did and what you skipped. Tap a day, pick what you trained, and you're done. Once a week it asks for your weight, so you can watch yourself get closer to your goal.
 
